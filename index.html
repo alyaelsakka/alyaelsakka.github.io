@@ -3,20 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Alya Elsakka</title>
+    <title>Alya Elsakka | Kişisel Web Sitesi</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
         body { font-family: 'Inter', sans-serif; }
-        details > summary::-webkit-details-marker { display: none; }
+        .code-font { font-family: 'Fira Code', monospace; }
     </style>
 </head>
-<body class="bg-[#F7F5F0] text-slate-800 min-h-screen flex flex-col selection:bg-amber-600 selection:text-white">
+<body class="bg-[#F7F5F0] text-slate-800 min-h-screen flex flex-col justify-between selection:bg-amber-600 selection:text-white">
 
-    <!-- Üst Navigasyon -->
+    <!-- Üst Navigasyon Menüsü -->
     <nav class="w-full border-b border-amber-200/60 bg-[#F7F5F0]/90 backdrop-blur-sm sticky top-0 z-50">
         <div class="max-w-4xl mx-auto px-6 h-16 flex items-center justify-between">
             <a href="#" class="text-base font-semibold text-slate-900 tracking-tight flex items-center gap-2">
@@ -24,186 +24,179 @@
             </a>
             <div class="flex items-center gap-5 text-sm font-medium text-slate-600">
                 <a href="#hakkimda" class="hover:text-amber-800 transition-colors">Hakkımda</a>
-                <a href="#deneyimler" class="hover:text-amber-800 transition-colors">Deneyimler</a>
-                <a href="#gonulluluk" class="hover:text-amber-800 transition-colors">Gönüllülük</a>
-                <a href="#yetkinlikler" class="hover:text-amber-800 transition-colors">Diller</a>
+                <!-- Tıklandığında Açılan Pencereleri Tetikleyen Butonlar -->
+                <button onclick="openModal('deneyimlerModal')" class="hover:text-amber-800 transition-colors cursor-pointer bg-transparent border-none font-medium text-sm text-slate-600">Deneyimler</button>
+                <button onclick="openModal('gonullulukModal')" class="hover:text-amber-800 transition-colors cursor-pointer bg-transparent border-none font-medium text-sm text-slate-600">Gönüllülük</button>
+                <button onclick="openModal('dillerModal')" class="hover:text-amber-800 transition-colors cursor-pointer bg-transparent border-none font-medium text-sm text-slate-600">Diller</button>
             </div>
         </div>
     </nav>
 
-    <!-- Ana İçerik Alanı -->
-    <main class="max-w-3xl mx-auto px-6 py-12 w-full space-y-12 flex-grow">
+    <!-- Ana İçerik / Kod Editörü Kartı (Gamze Şirin Tarzı İnteraktif Alan) -->
+    <main class="max-w-3xl mx-auto px-6 py-12 w-full flex-grow flex flex-col justify-center">
         
-        <!-- Hakkımda & Bilgi Bölümü (Logo / AE Yok) -->
-        <section id="hakkimda" class="bg-white/70 border border-amber-200/80 p-8 rounded-2xl shadow-sm space-y-4">
+        <!-- Kod Terminal Kutusu -->
+        <div class="bg-[#181824] rounded-2xl shadow-xl overflow-hidden border border-slate-800 mb-8">
+            <!-- Terminal Üst Barı -->
+            <div class="bg-[#12121a] px-4 py-3 flex items-center justify-between border-b border-slate-800/80">
+                <div class="flex items-center gap-2">
+                    <span class="w-3 h-3 rounded-full bg-rose-500 inline-block"></span>
+                    <span class="w-3 h-3 rounded-full bg-amber-500 inline-block"></span>
+                    <span class="w-3 h-3 rounded-full bg-emerald-500 inline-block"></span>
+                    <span class="text-xs text-slate-400 ml-2 code-font">alya.ts</span>
+                </div>
+                <span class="text-xs text-slate-500 code-font">social-work / github.io</span>
+            </div>
+            <!-- Kod İçeriği -->
+            <div class="p-6 text-slate-200 code-font text-xs sm:text-sm leading-relaxed overflow-x-auto">
+                <p class="text-slate-500">// sosyal hizmet & saha araştırmacısı profili</p>
+                <p class="mt-2"><span class="text-purple-400">const</span> <span class="text-amber-300">alya</span> = {</p>
+                <div class="pl-4 space-y-1 mt-1">
+                    <p><span class="text-blue-400">name:</span> <span class="text-emerald-300">"Alya Elsakka"</span>,</p>
+                    <p><span class="text-blue-400">university:</span> <span class="text-emerald-300">"İstanbul Sabahattin Zaim Üniversitesi"</span>,</p>
+                    <p><span class="text-blue-400">department:</span> <span class="text-emerald-300">"Sosyal Hizmet (2. Sınıf)"</span>,</p>
+                    <p><span class="text-blue-400">focus:</span> [<span class="text-emerald-300">"Saha Araştırması"</span>, <span class="text-emerald-300">"Sosyal İnceleme"</span>, <span class="text-emerald-300">"Çocuk Refahı"</span>],</p>
+                    <p><span class="text-blue-400">motto:</span> <span class="text-emerald-300">"İnsan odaklı dayanışma ve hak temelli yaklaşım"</span></p>
+                </div>
+                <p class="mt-1">};</p>
+                <p class="mt-3 text-purple-400">export default <span class="text-amber-300">alya</span>;</p>
+            </div>
+        </div>
+
+        <!-- Profil Bilgi Kartı -->
+        <section id="hakkimda" class="bg-white/80 border border-amber-200/80 p-8 rounded-2xl shadow-sm space-y-4">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-amber-100 pb-4">
                 <div>
                     <h1 class="text-2xl font-bold text-slate-900">Alya Elsakka</h1>
                     <p class="text-amber-800 font-medium text-sm mt-0.5">Sosyal Hizmet Öğrencisi & Saha Gönüllüsü</p>
                 </div>
-                <span class="text-xs text-slate-500 bg-amber-100/60 px-3 py-1.5 rounded-full w-fit">
+                <span class="text-xs text-slate-600 bg-amber-100/70 px-3 py-1.5 rounded-full w-fit font-medium">
                     İstanbul Sabahattin Zaim Üniversitesi 📍
                 </span>
             </div>
             <p class="text-slate-700 text-sm leading-relaxed">
-                İstanbul Sabahattin Zaim Üniversitesi Sosyal Hizmet Bölümü 2. sınıf öğrencisiyim. Saha araştırmaları, sosyal inceleme raporlamaları ve sivil toplum kuruluşlarındaki aktif gönüllülük çalışmalarım ile dezavantajlı gruplarla dayanışma ağlarında yer alıyorum.
+                İstanbul Sabahattin Zaim Üniversitesi Sosyal Hizmet Bölümü 2. sınıf öğrencisiyim. Saha araştırmaları, sosyal inceleme raporlamaları ve sivil toplum kuruluşlarındaki aktif gönüllülük çalışmalarım ile dezavantajlı gruplarla dayanışma ağlarında yer alıyorum. Yukarıdaki menüden detaylara tıklayarak göz atabilirsiniz.
             </p>
             <div class="flex items-center gap-3 pt-2 text-xs">
-                <a href="https://github.com/alyaelsakka" target="_blank" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg bg-amber-900 text-[#F7F5F0] hover:bg-amber-800 transition-colors font-medium">
+                <a href="https://github.com/alyaelsakka" target="_blank" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-amber-900 text-[#F7F5F0] hover:bg-amber-800 transition-colors font-medium shadow-sm">
                     <i class="fa-brands fa-github"></i> GitHub Profilim
                 </a>
-                <a href="mailto:alya.elsakka07@gmail.com" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-amber-300 text-amber-900 hover:bg-amber-50 transition-colors font-medium">
+                <a href="mailto:alya.elsakka07@gmail.com" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg border border-amber-300 text-amber-900 hover:bg-amber-50 transition-colors font-medium shadow-sm">
                     <i class="fa-solid fa-envelope"></i> E-posta Gönder
                 </a>
             </div>
         </section>
 
-        <!-- İş & Staj Deneyimleri (Tıklayınca Açılır Akordiyon Tasarım) -->
-        <section id="deneyimler" class="space-y-4">
-            <h2 class="text-lg font-semibold text-slate-900 flex items-center gap-2">
-                <i class="fa-solid fa-briefcase text-amber-700 text-sm"></i> İş & Staj Deneyimleri
-            </h2>
-            <div class="space-y-3">
-                
-                <!-- Deney 1 -->
-                <details class="group bg-white/80 border border-amber-200/80 rounded-xl shadow-sm transition-all duration-200">
-                    <summary class="flex items-center justify-between p-4 cursor-pointer select-none">
-                        <div>
-                            <span class="text-xs text-slate-400 font-medium">07.2025-08.2025 / 08.2026-09.2026</span>
-                            <h3 class="text-sm font-semibold text-amber-950 mt-0.5">Sosyal Hizmet Stajyeri • İyilikhane Çocuk Derneği</h3>
-                        </div>
-                        <span class="text-xs text-amber-700 font-medium group-open:rotate-180 transition-transform">
-                            Detay <i class="fa-solid fa-chevron-down ml-1"></i>
-                        </span>
-                    </summary>
-                    <div class="px-4 pb-4 pt-1 text-xs text-slate-600 border-t border-amber-100 leading-relaxed">
-                        Ev ziyaretleri gerçekleştirerek ailelerle birebir görüşmeler yürüttüm, sosyal inceleme raporları hazırladım ve kurum içi dijital veri yönetim sisteminde süreç takibi yaptım.
-                    </div>
-                </details>
-
-                <!-- Deney 2 -->
-                <details class="group bg-white/80 border border-amber-200/80 rounded-xl shadow-sm transition-all duration-200">
-                    <summary class="flex items-center justify-between p-4 cursor-pointer select-none">
-                        <div>
-                            <span class="text-xs text-slate-400 font-medium">04.2026-05.2026</span>
-                            <h3 class="text-sm font-semibold text-amber-950 mt-0.5">Saha Araştırmacısı / Anketör • TGSS</h3>
-                        </div>
-                        <span class="text-xs text-amber-700 font-medium group-open:rotate-180 transition-transform">
-                            Detay <i class="fa-solid fa-chevron-down ml-1"></i>
-                        </span>
-                    </summary>
-                    <div class="px-4 pb-4 pt-1 text-xs text-slate-600 border-t border-amber-100 leading-relaxed">
-                        İstanbul ve Kocaeli'de belirlenen hedef kitleyle yüz yüze anket çalışmaları yürüterek doğru ve güvenilir veri toplama süreçlerinde aktif rol aldım.
-                    </div>
-                </details>
-
-                <!-- Deney 3 -->
-                <details class="group bg-white/80 border border-amber-200/80 rounded-xl shadow-sm transition-all duration-200">
-                    <summary class="flex items-center justify-between p-4 cursor-pointer select-none">
-                        <div>
-                            <span class="text-xs text-slate-400 font-medium">03.2026</span>
-                            <h3 class="text-sm font-semibold text-amber-950 mt-0.5">Sosyal Hizmet Stajyeri • Yetim Vakfı</h3>
-                        </div>
-                        <span class="text-xs text-amber-700 font-medium group-open:rotate-180 transition-transform">
-                            Detay <i class="fa-solid fa-chevron-down ml-1"></i>
-                        </span>
-                    </summary>
-                    <div class="px-4 pb-4 pt-1 text-xs text-slate-600 border-t border-amber-100 leading-relaxed">
-                        Sahada ailelerle etkili iletişim kurularak birebir görüşmelere destek verdim ve süreç boyunca tercümanlık hizmeti yürüttüm.
-                    </div>
-                </details>
-
-            </div>
-        </section>
-
-        <!-- Gönüllülük Çalışmaları (Tıklayınca Açılır Akordiyon Tasarım) -->
-        <section id="gonulluluk" class="space-y-4">
-            <h2 class="text-lg font-semibold text-slate-900 flex items-center gap-2">
-                <i class="fa-solid fa-hand-holding-heart text-amber-700 text-sm"></i> Gönüllülük Çalışmaları
-            </h2>
-            <div class="space-y-3">
-                
-                <details class="group bg-white/80 border border-amber-200/80 rounded-xl shadow-sm transition-all duration-200">
-                    <summary class="flex items-center justify-between p-4 cursor-pointer select-none">
-                        <div>
-                            <span class="text-xs text-amber-800 font-medium">2024 - Devam ediyor</span>
-                            <h3 class="text-sm font-semibold text-amber-950 mt-0.5">İHH</h3>
-                        </div>
-                        <span class="text-xs text-amber-700 font-medium group-open:rotate-180 transition-transform">
-                            Detay <i class="fa-solid fa-chevron-down ml-1"></i>
-                        </span>
-                    </summary>
-                    <div class="px-4 pb-4 pt-1 text-xs text-slate-600 border-t border-amber-100 leading-relaxed">
-                        Aktif gönüllü olarak çeşitli sosyal ve kültürel organizasyonlarda yer aldım.
-                    </div>
-                </details>
-
-                <details class="group bg-white/80 border border-amber-200/80 rounded-xl shadow-sm transition-all duration-200">
-                    <summary class="flex items-center justify-between p-4 cursor-pointer select-none">
-                        <div>
-                            <span class="text-xs text-amber-800 font-medium">2025 - Devam ediyor</span>
-                            <h3 class="text-sm font-semibold text-amber-950 mt-0.5">İyilikhane Çocuk Derneği</h3>
-                        </div>
-                        <span class="text-xs text-amber-700 font-medium group-open:rotate-180 transition-transform">
-                            Detay <i class="fa-solid fa-chevron-down ml-1"></i>
-                        </span>
-                    </summary>
-                    <div class="px-4 pb-4 pt-1 text-xs text-slate-600 border-t border-amber-100 leading-relaxed">
-                        Genel gönüllü ve Kardeşlik Bağı Projesi 7. Dönem Gönüllüsü olarak çocuk refahı odaklı çalışmalarda bulundum.
-                    </div>
-                </details>
-
-                <details class="group bg-white/80 border border-amber-200/80 rounded-xl shadow-sm transition-all duration-200">
-                    <summary class="flex items-center justify-between p-4 cursor-pointer select-none">
-                        <div>
-                            <span class="text-xs text-amber-800 font-medium">2026 - Devam ediyor</span>
-                            <h3 class="text-sm font-semibold text-amber-950 mt-0.5">Yetim Vakfı</h3>
-                        </div>
-                        <span class="text-xs text-amber-700 font-medium group-open:rotate-180 transition-transform">
-                            Detay <i class="fa-solid fa-chevron-down ml-1"></i>
-                        </span>
-                    </summary>
-                    <div class="px-4 pb-4 pt-1 text-xs text-slate-600 border-t border-amber-100 leading-relaxed">
-                        Genel gönüllü ve 2026 Yaz Molası gönüllü katılımcısı olarak sahada destek sağladım.
-                    </div>
-                </details>
-
-                <details class="group bg-white/80 border border-amber-200/80 rounded-xl shadow-sm transition-all duration-200">
-                    <summary class="flex items-center justify-between p-4 cursor-pointer select-none">
-                        <div>
-                            <span class="text-xs text-amber-800 font-medium">222. Dönem</span>
-                            <h3 class="text-sm font-semibold text-amber-950 mt-0.5">Damla Gönüllülük Hareketi (Uşak)</h3>
-                        </div>
-                        <span class="text-xs text-amber-700 font-medium group-open:rotate-180 transition-transform">
-                            Detay <i class="fa-solid fa-chevron-down ml-1"></i>
-                        </span>
-                    </summary>
-                    <div class="px-4 pb-4 pt-1 text-xs text-slate-600 border-t border-amber-100 leading-relaxed">
-                        Uşak'ta gerçekleştirilen dönem faaliyetlerinde saha gönüllüsü olarak görev aldım.
-                    </div>
-                </details>
-
-            </div>
-        </section>
-
-        <!-- Beceri & Diller -->
-        <section id="yetkinlikler" class="space-y-4">
-            <h2 class="text-lg font-semibold text-slate-900 flex items-center gap-2">
-                <i class="fa-solid fa-award text-amber-700 text-sm"></i> Yetkinlikler & Diller
-            </h2>
-            <div class="flex flex-wrap gap-2">
-                <span class="bg-white/80 border border-amber-200/80 text-slate-700 px-3 py-1.5 rounded-lg text-xs font-medium shadow-sm">Eğitmenlik</span>
-                <span class="bg-white/80 border border-amber-200/80 text-slate-700 px-3 py-1.5 rounded-lg text-xs font-medium shadow-sm">Takım Çalışması</span>
-                <span class="bg-white/80 border border-amber-200/80 text-slate-700 px-3 py-1.5 rounded-lg text-xs font-medium shadow-sm">Organizasyon ve Planlama</span>
-                <span class="bg-white/80 border border-amber-200/80 text-slate-700 px-3 py-1.5 rounded-lg text-xs font-medium shadow-sm">Saha Araştırması ve Analiz</span>
-            </div>
-            <div class="flex gap-3 text-xs pt-1">
-                <span class="bg-amber-100/70 border border-amber-200 text-amber-950 px-3 py-1 rounded-md font-medium">🇸🇦 Arapça (İleri Düzey)</span>
-                <span class="bg-amber-100/70 border border-amber-200 text-amber-950 px-3 py-1 rounded-md font-medium">🇬🇧 İngilizce (Orta Seviye)</span>
-            </div>
-        </section>
-
     </main>
+
+    <!-- MODAL 1: İş & Staj Deneyimleri (Tıklanınca Açılır) -->
+    <div id="deneyimlerModal" class="fixed inset-0 bg-slate-950/60 backdrop-blur-xs hidden z-50 flex items-center justify-center p-4">
+        <div class="bg-[#F7F5F0] border border-amber-300 max-w-xl w-full rounded-2xl p-6 shadow-2xl relative max-h-[85vh] overflow-y-auto">
+            <button onclick="closeModal('deneyimlerModal')" class="absolute top-4 right-4 text-slate-500 hover:text-slate-900 text-lg cursor-pointer">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <h3 class="text-lg font-bold text-slate-900 mb-4 flex items-center gap-2">
+                <i class="fa-solid fa-briefcase text-amber-700"></i> İş & Staj Deneyimleri
+            </h3>
+            <div class="space-y-3">
+                <div class="bg-white/90 border border-amber-200 p-4 rounded-xl shadow-xs">
+                    <span class="text-xs text-slate-400 font-medium">07.2025-08.2025 / 08.2026-09.2026</span>
+                    <h4 class="text-sm font-semibold text-amber-950 mt-1">Sosyal Hizmet Stajyeri • İyilikhane Çocuk Derneği</h4>
+                    <p class="text-xs text-slate-600 mt-1 leading-relaxed">Ev ziyaretleri gerçekleştirerek ailelerle birebir görüşmeler yürüttüm, sosyal inceleme raporları hazırladım ve kurum içi dijital veri yönetim sisteminde süreç takibi yaptım.</p>
+                </div>
+                <div class="bg-white/90 border border-amber-200 p-4 rounded-xl shadow-xs">
+                    <span class="text-xs text-slate-400 font-medium">04.2026-05.2026</span>
+                    <h4 class="text-sm font-semibold text-amber-950 mt-1">Saha Araştırmacısı / Anketör • TGSS</h4>
+                    <p class="text-xs text-slate-600 mt-1 leading-relaxed">İstanbul ve Kocaeli'de belirlenen hedef kitleyle yüz yüze anket çalışmaları yürüterek doğru ve güvenilir veri toplama süreçlerinde aktif rol aldım.</p>
+                </div>
+                <div class="bg-white/90 border border-amber-200 p-4 rounded-xl shadow-xs">
+                    <span class="text-xs text-slate-400 font-medium">03.2026</span>
+                    <h4 class="text-sm font-semibold text-amber-950 mt-1">Sosyal Hizmet Stajyeri • Yetim Vakfı</h4>
+                    <p class="text-xs text-slate-600 mt-1 leading-relaxed">Sahada ailelerle etkili iletişim kurularak birebir görüşmelere destek verdim ve süreç boyunca tercümanlık hizmeti yürüttüm.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 2: Gönüllülük Çalışmaları (Tıklanınca Açılır) -->
+    <div id="gonullulukModal" class="fixed inset-0 bg-slate-950/60 backdrop-blur-xs hidden z-50 flex items-center justify-center p-4">
+        <div class="bg-[#F7F5F0] border border-amber-300 max-w-xl w-full rounded-2xl p-6 shadow-2xl relative max-h-[85vh] overflow-y-auto">
+            <button onclick="closeModal('gonullulukModal')" class="absolute top-4 right-4 text-slate-500 hover:text-slate-900 text-lg cursor-pointer">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <h3 class="text-lg font-bold text-slate-900 mb-4 flex items-center gap-2">
+                <i class="fa-solid fa-hand-holding-heart text-amber-700"></i> Gönüllülük Çalışmaları
+            </h3>
+            <div class="space-y-3">
+                <div class="bg-white/90 border border-amber-200 p-3.5 rounded-xl shadow-xs">
+                    <span class="text-xs text-amber-800 font-medium">2024 - Devam ediyor</span>
+                    <h4 class="text-sm font-semibold text-amber-950 mt-0.5">İHH</h4>
+                    <p class="text-xs text-slate-600 mt-0.5">Aktif gönüllü olarak çeşitli sosyal ve kültürel organizasyonlarda yer aldım.</p>
+                </div>
+                <div class="bg-white/90 border border-amber-200 p-3.5 rounded-xl shadow-xs">
+                    <span class="text-xs text-amber-800 font-medium">2025 - Devam ediyor</span>
+                    <h4 class="text-sm font-semibold text-amber-950 mt-0.5">İyilikhane Çocuk Derneği</h4>
+                    <p class="text-xs text-slate-600 mt-0.5">Genel gönüllü & Kardeşlik Bağı Projesi 7. Dönem Gönüllüsü</p>
+                </div>
+                <div class="bg-white/90 border border-amber-200 p-3.5 rounded-xl shadow-xs">
+                    <span class="text-xs text-amber-800 font-medium">2026 - Devam ediyor</span>
+                    <h4 class="text-sm font-semibold text-amber-950 mt-0.5">Yetim Vakfı</h4>
+                    <p class="text-xs text-slate-600 mt-0.5">Genel gönüllü & 2026 Yaz Molası katılımcısı</p>
+                </div>
+                <div class="bg-white/90 border border-amber-200 p-3.5 rounded-xl shadow-xs">
+                    <span class="text-xs text-amber-800 font-medium">222. Dönem</span>
+                    <h4 class="text-sm font-semibold text-amber-950 mt-0.5">Damla Gönüllülük Hareketi (Uşak)</h4>
+                    <p class="text-xs text-slate-600 mt-0.5">Saha gönüllüsü olarak dönem faaliyetlerinde bulundum.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 3: Diller & Beceriler (Tıklanınca Açılır) -->
+    <div id="dillerModal" class="fixed inset-0 bg-slate-950/60 backdrop-blur-xs hidden z-50 flex items-center justify-center p-4">
+        <div class="bg-[#F7F5F0] border border-amber-300 max-w-md w-full rounded-2xl p-6 shadow-2xl relative">
+            <button onclick="closeModal('dillerModal')" class="absolute top-4 right-4 text-slate-500 hover:text-slate-900 text-lg cursor-pointer">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+            <h3 class="text-lg font-bold text-slate-900 mb-4 flex items-center gap-2">
+                <i class="fa-solid fa-award text-amber-700"></i> Yetkinlikler & Diller
+            </h3>
+            <div class="space-y-4">
+                <div>
+                    <h4 class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Beceriler</h4>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="bg-white/90 border border-amber-200 text-slate-700 px-3 py-1 rounded-lg text-xs font-medium">Eğitmenlik</span>
+                        <span class="bg-white/90 border border-amber-200 text-slate-700 px-3 py-1 rounded-lg text-xs font-medium">Takım Çalışması</span>
+                        <span class="bg-white/90 border border-amber-200 text-slate-700 px-3 py-1 rounded-lg text-xs font-medium">Organizasyon ve Planlama</span>
+                        <span class="bg-white/90 border border-amber-200 text-slate-700 px-3 py-1 rounded-lg text-xs font-medium">Saha Araştırması ve Analiz</span>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Dil Becerileri</h4>
+                    <div class="flex gap-3 text-xs">
+                        <span class="bg-amber-100/80 border border-amber-300 text-amber-950 px-3 py-1.5 rounded-lg font-medium">🇸🇦 Arapça (İleri Düzey)</span>
+                        <span class="bg-amber-100/80 border border-amber-300 text-amber-950 px-3 py-1.5 rounded-lg font-medium">🇬🇧 İngilizce (Orta Seviye)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript ile Modal Kontrolü -->
+    <script>
+        function openModal(modalId) {
+            document.getElementById(modalId).classList.remove('hidden');
+        }
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.add('hidden');
+        }
+        // Pencere dışına tıklandığında kapanma
+        window.onclick = function(event) {
+            if (event.target.classList.contains('fixed')) {
+                event.target.classList.add('hidden');
+            }
+        }
+    </script>
 
     <footer class="py-6 border-t border-amber-200/40 text-center text-xs text-slate-400">
         <p>Alya Elsakka • GitHub Pages</p>
