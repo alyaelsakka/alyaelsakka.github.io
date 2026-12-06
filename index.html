@@ -12,19 +12,32 @@
     <style>
         body { font-family: 'Inter', sans-serif; }
         .code-font { font-family: 'Fira Code', monospace; }
+        /* Yanıp sönen imleç animasyonu */
+        .cursor-blink {
+            display: inline-block;
+            width: 7px;
+            height: 15px;
+            background-color: #92400e;
+            vertical-align: middle;
+            margin-left: 2px;
+            animation: blink 1s step-end infinite;
+        }
+        @keyframes blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
     </style>
 </head>
 <body class="bg-[#F7F5F0] text-slate-800 min-h-screen flex flex-col justify-between selection:bg-amber-600 selection:text-white">
 
     <!-- Üst Navigasyon Menüsü -->
-    <nav class="w-full border-b border-amber-200/60 bg-[#F7F5F0]/90 backdrop-blur-sm sticky top-0 z-50">
-        <div class="max-w-4xl mx-auto px-6 h-16 flex items-center justify-between">
+    <nav class="w-full border-b border-amber-200/60 bg-[#F7F5F0]/90 backdrop-blur-sm sticky top-0 z-40">
+        <div class="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
             <a href="#" class="text-base font-semibold text-slate-900 tracking-tight flex items-center gap-2">
                 <span class="w-2.5 h-2.5 rounded-full bg-amber-700"></span> Alya Elsakka
             </a>
             <div class="flex items-center gap-5 text-sm font-medium text-slate-600">
                 <a href="#hakkimda" class="hover:text-amber-800 transition-colors">Hakkımda</a>
-                <!-- Tıklandığında Açılan Pencereleri Tetikleyen Butonlar -->
                 <button onclick="openModal('deneyimlerModal')" class="hover:text-amber-800 transition-colors cursor-pointer bg-transparent border-none font-medium text-sm text-slate-600">Deneyimler</button>
                 <button onclick="openModal('gonullulukModal')" class="hover:text-amber-800 transition-colors cursor-pointer bg-transparent border-none font-medium text-sm text-slate-600">Gönüllülük</button>
                 <button onclick="openModal('dillerModal')" class="hover:text-amber-800 transition-colors cursor-pointer bg-transparent border-none font-medium text-sm text-slate-600">Diller</button>
@@ -32,65 +45,68 @@
         </div>
     </nav>
 
-    <!-- Ana İçerik / Kod Editörü Kartı (Gamze Şirin Tarzı İnteraktif Alan) -->
-    <main class="max-w-3xl mx-auto px-6 py-12 w-full flex-grow flex flex-col justify-center">
-        
-        <!-- Kod Terminal Kutusu -->
-        <div class="bg-[#181824] rounded-2xl shadow-xl overflow-hidden border border-slate-800 mb-8">
-            <!-- Terminal Üst Barı -->
-            <div class="bg-[#12121a] px-4 py-3 flex items-center justify-between border-b border-slate-800/80">
-                <div class="flex items-center gap-2">
-                    <span class="w-3 h-3 rounded-full bg-rose-500 inline-block"></span>
-                    <span class="w-3 h-3 rounded-full bg-amber-500 inline-block"></span>
-                    <span class="w-3 h-3 rounded-full bg-emerald-500 inline-block"></span>
-                    <span class="text-xs text-slate-400 ml-2 code-font">alya.ts</span>
+    <!-- Ana İçerik: Sol Tarafta Tanıtım, Sağ Tarafta Hareketli Kod Editörü -->
+    <main id="hakkimda" class="max-w-6xl mx-auto px-6 py-12 w-full flex-grow flex items-center">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch w-full">
+            
+            <!-- SOL TARAF: Kişisel Tanıtım Kartı (5 Sütun) -->
+            <section class="lg:col-span-5 bg-white/80 border border-amber-200/80 p-7 rounded-2xl shadow-sm flex flex-col justify-between space-y-6">
+                <div class="space-y-4">
+                    <div class="border-b border-amber-100 pb-4">
+                        <span class="inline-block text-xs text-amber-900 bg-amber-100/80 px-3 py-1 rounded-full font-medium mb-3">
+                            İstanbul Sabahattin Zaim Üniversitesi 📍
+                        </span>
+                        <h1 class="text-2xl font-bold text-slate-900">Alya Elsakka</h1>
+                        <p class="text-amber-800 font-medium text-sm mt-1">Sosyal Hizmet Öğrencisi & Saha Gönüllüsü</p>
+                    </div>
+                    <p class="text-slate-700 text-sm leading-relaxed">
+                        İstanbul Sabahattin Zaim Üniversitesi Sosyal Hizmet Bölümü 2. sınıf öğrencisiyim. Saha araştırmaları, sosyal inceleme raporlamaları ve sivil toplum kuruluşlarındaki aktif gönüllülük çalışmalarım ile dezavantajlı gruplarla dayanışma ağlarında yer alıyorum.
+                    </p>
+                    <p class="text-xs text-slate-500">
+                        * Staj deneyimlerimi, gönüllülük çalışmalarımı ve dillerimi incelemek için yukarıdaki menü başlıklarına tıklayabilirsiniz.
+                    </p>
                 </div>
-                <span class="text-xs text-slate-500 code-font">social-work / github.io</span>
-            </div>
-            <!-- Kod İçeriği -->
-            <div class="p-6 text-slate-200 code-font text-xs sm:text-sm leading-relaxed overflow-x-auto">
-                <p class="text-slate-500">// sosyal hizmet & saha araştırmacısı profili</p>
-                <p class="mt-2"><span class="text-purple-400">const</span> <span class="text-amber-300">alya</span> = {</p>
-                <div class="pl-4 space-y-1 mt-1">
-                    <p><span class="text-blue-400">name:</span> <span class="text-emerald-300">"Alya Elsakka"</span>,</p>
-                    <p><span class="text-blue-400">university:</span> <span class="text-emerald-300">"İstanbul Sabahattin Zaim Üniversitesi"</span>,</p>
-                    <p><span class="text-blue-400">department:</span> <span class="text-emerald-300">"Sosyal Hizmet (2. Sınıf)"</span>,</p>
-                    <p><span class="text-blue-400">focus:</span> [<span class="text-emerald-300">"Saha Araştırması"</span>, <span class="text-emerald-300">"Sosyal İnceleme"</span>, <span class="text-emerald-300">"Çocuk Refahı"</span>],</p>
-                    <p><span class="text-blue-400">motto:</span> <span class="text-emerald-300">"İnsan odaklı dayanışma ve hak temelli yaklaşım"</span></p>
+
+                <div class="flex flex-wrap items-center gap-3 pt-2 text-xs">
+                    <a href="https://github.com/alyaelsakka" target="_blank" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg bg-amber-900 text-[#F7F5F0] hover:bg-amber-800 transition-colors font-medium shadow-xs">
+                        <i class="fa-brands fa-github"></i> GitHub Profilim
+                    </a>
+                    <a href="mailto:alya.elsakka07@gmail.com" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-lg border border-amber-300 text-amber-900 hover:bg-amber-50 transition-colors font-medium shadow-xs">
+                        <i class="fa-solid fa-envelope"></i> E-posta Gönder
+                    </a>
                 </div>
-                <p class="mt-1">};</p>
-                <p class="mt-3 text-purple-400">export default <span class="text-amber-300">alya</span>;</p>
+            </section>
+
+            <!-- SAĞ TARAF: Açık Bej Temalı & Hareketli Yazı Efektli Kod Kartı (7 Sütun) -->
+            <div class="lg:col-span-7 bg-[#FBF9F5] rounded-2xl shadow-sm overflow-hidden border border-amber-200/90 flex flex-col justify-between">
+                <!-- Açık Bej Üst Pencere Çubuğu -->
+                <div class="bg-[#EFECE6] px-4 py-3 flex items-center justify-between border-b border-amber-200/70">
+                    <div class="flex items-center gap-2">
+                        <span class="w-3 h-3 rounded-full bg-amber-400/80 inline-block"></span>
+                        <span class="w-3 h-3 rounded-full bg-amber-600/70 inline-block"></span>
+                        <span class="w-3 h-3 rounded-full bg-emerald-600/60 inline-block"></span>
+                        <span class="text-xs text-amber-950/80 font-medium ml-2 code-font">alya_profil.ts</span>
+                    </div>
+                    <span class="text-xs text-amber-900/60 code-font">social-work / github.io</span>
+                </div>
+
+                <!-- Hareketli Harflerin Yazılacağı Kod Alanı -->
+                <div class="p-6 sm:p-8 text-slate-800 code-font text-xs sm:text-sm leading-relaxed overflow-x-auto flex-grow flex items-center">
+                    <pre id="animated-code" class="whitespace-pre-wrap break-words w-full"></pre>
+                </div>
+
+                <!-- Alt Durum Çubuğu -->
+                <div class="bg-[#EFECE6]/70 px-4 py-2 border-t border-amber-200/60 flex items-center justify-between text-[11px] text-amber-900/70 code-font">
+                    <span><i class="fa-solid fa-code-branch mr-1"></i> main</span>
+                    <span>UTF-8 • Sosyal Hizmet Portfolyosu</span>
+                </div>
             </div>
+
         </div>
-
-        <!-- Profil Bilgi Kartı -->
-        <section id="hakkimda" class="bg-white/80 border border-amber-200/80 p-8 rounded-2xl shadow-sm space-y-4">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-amber-100 pb-4">
-                <div>
-                    <h1 class="text-2xl font-bold text-slate-900">Alya Elsakka</h1>
-                    <p class="text-amber-800 font-medium text-sm mt-0.5">Sosyal Hizmet Öğrencisi & Saha Gönüllüsü</p>
-                </div>
-                <span class="text-xs text-slate-600 bg-amber-100/70 px-3 py-1.5 rounded-full w-fit font-medium">
-                    İstanbul Sabahattin Zaim Üniversitesi 📍
-                </span>
-            </div>
-            <p class="text-slate-700 text-sm leading-relaxed">
-                İstanbul Sabahattin Zaim Üniversitesi Sosyal Hizmet Bölümü 2. sınıf öğrencisiyim. Saha araştırmaları, sosyal inceleme raporlamaları ve sivil toplum kuruluşlarındaki aktif gönüllülük çalışmalarım ile dezavantajlı gruplarla dayanışma ağlarında yer alıyorum. Yukarıdaki menüden detaylara tıklayarak göz atabilirsiniz.
-            </p>
-            <div class="flex items-center gap-3 pt-2 text-xs">
-                <a href="https://github.com/alyaelsakka" target="_blank" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-amber-900 text-[#F7F5F0] hover:bg-amber-800 transition-colors font-medium shadow-sm">
-                    <i class="fa-brands fa-github"></i> GitHub Profilim
-                </a>
-                <a href="mailto:alya.elsakka07@gmail.com" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg border border-amber-300 text-amber-900 hover:bg-amber-50 transition-colors font-medium shadow-sm">
-                    <i class="fa-solid fa-envelope"></i> E-posta Gönder
-                </a>
-            </div>
-        </section>
-
     </main>
 
-    <!-- MODAL 1: İş & Staj Deneyimleri (Tıklanınca Açılır) -->
-    <div id="deneyimlerModal" class="fixed inset-0 bg-slate-950/60 backdrop-blur-xs hidden z-50 flex items-center justify-center p-4">
+    <!-- MODAL 1: İş & Staj Deneyimleri -->
+    <div id="deneyimlerModal" class="fixed inset-0 bg-slate-950/50 backdrop-blur-xs hidden z-50 flex items-center justify-center p-4">
         <div class="bg-[#F7F5F0] border border-amber-300 max-w-xl w-full rounded-2xl p-6 shadow-2xl relative max-h-[85vh] overflow-y-auto">
             <button onclick="closeModal('deneyimlerModal')" class="absolute top-4 right-4 text-slate-500 hover:text-slate-900 text-lg cursor-pointer">
                 <i class="fa-solid fa-xmark"></i>
@@ -118,8 +134,8 @@
         </div>
     </div>
 
-    <!-- MODAL 2: Gönüllülük Çalışmaları (Tıklanınca Açılır) -->
-    <div id="gonullulukModal" class="fixed inset-0 bg-slate-950/60 backdrop-blur-xs hidden z-50 flex items-center justify-center p-4">
+    <!-- MODAL 2: Gönüllülük Çalışmaları -->
+    <div id="gonullulukModal" class="fixed inset-0 bg-slate-950/50 backdrop-blur-xs hidden z-50 flex items-center justify-center p-4">
         <div class="bg-[#F7F5F0] border border-amber-300 max-w-xl w-full rounded-2xl p-6 shadow-2xl relative max-h-[85vh] overflow-y-auto">
             <button onclick="closeModal('gonullulukModal')" class="absolute top-4 right-4 text-slate-500 hover:text-slate-900 text-lg cursor-pointer">
                 <i class="fa-solid fa-xmark"></i>
@@ -152,8 +168,8 @@
         </div>
     </div>
 
-    <!-- MODAL 3: Diller & Beceriler (Tıklanınca Açılır) -->
-    <div id="dillerModal" class="fixed inset-0 bg-slate-950/60 backdrop-blur-xs hidden z-50 flex items-center justify-center p-4">
+    <!-- MODAL 3: Diller & Beceriler -->
+    <div id="dillerModal" class="fixed inset-0 bg-slate-950/50 backdrop-blur-xs hidden z-50 flex items-center justify-center p-4">
         <div class="bg-[#F7F5F0] border border-amber-300 max-w-md w-full rounded-2xl p-6 shadow-2xl relative">
             <button onclick="closeModal('dillerModal')" class="absolute top-4 right-4 text-slate-500 hover:text-slate-900 text-lg cursor-pointer">
                 <i class="fa-solid fa-xmark"></i>
@@ -182,7 +198,11 @@
         </div>
     </div>
 
-    <!-- JavaScript ile Modal Kontrolü -->
+    <footer class="py-5 border-t border-amber-200/40 text-center text-xs text-slate-400">
+        <p>Alya Elsakka • GitHub Pages</p>
+    </footer>
+
+    <!-- Modal ve Canlı Yazma Animasyonu Scriptleri -->
     <script>
         function openModal(modalId) {
             document.getElementById(modalId).classList.remove('hidden');
@@ -190,18 +210,70 @@
         function closeModal(modalId) {
             document.getElementById(modalId).classList.add('hidden');
         }
-        // Pencere dışına tıklandığında kapanma
         window.onclick = function(event) {
             if (event.target.classList.contains('fixed')) {
                 event.target.classList.add('hidden');
             }
         }
-    </script>
 
-    <footer class="py-6 border-t border-amber-200/40 text-center text-xs text-slate-400">
-        <p>Alya Elsakka • GitHub Pages</p>
-    </footer>
+        // Harflerin sırayla hareket ederek yazılması (Typewriter efekti)
+        const codeLines = [
+            { text: "// sosyal hizmet & saha araştırmacısı profili\n", color: "text-slate-400" },
+            { text: "const ", color: "text-amber-700 font-semibold" },
+            { text: "alya", color: "text-amber-950 font-bold" },
+            { text: " = {\n", color: "text-slate-700" },
+            { text: "  name: ", color: "text-amber-800" },
+            { text: '"Alya Elsakka"', color: "text-emerald-700 font-medium" },
+            { text: ",\n", color: "text-slate-700" },
+            { text: "  university: ", color: "text-amber-800" },
+            { text: '"İstanbul Sabahattin Zaim Üniversitesi"', color: "text-emerald-700 font-medium" },
+            { text: ",\n", color: "text-slate-700" },
+            { text: "  department: ", color: "text-amber-800" },
+            { text: '"Sosyal Hizmet (2. Sınıf)"', color: "text-emerald-700 font-medium" },
+            { text: ",\n", color: "text-slate-700" },
+            { text: "  focus: ", color: "text-amber-800" },
+            { text: '["Saha Araştırması", "Sosyal İnceleme", "Çocuk Refahı"]', color: "text-teal-700" },
+            { text: ",\n", color: "text-slate-700" },
+            { text: "  motto: ", color: "text-amber-800" },
+            { text: '"İnsan odaklı dayanışma ve hak temelli yaklaşım"', color: "text-emerald-700 font-medium" },
+            { text: "\n};\n\n", color: "text-slate-700" },
+            { text: "export default ", color: "text-amber-700 font-semibold" },
+            { text: "alya;", color: "text-amber-950 font-bold" }
+        ];
+
+        const container = document.getElementById("animated-code");
+        let segmentIndex = 0;
+        let charIndex = 0;
+        let currentSpan = null;
+
+        function typeEffect() {
+            if (segmentIndex < codeLines.length) {
+                const segment = codeLines[segmentIndex];
+                if (!currentSpan) {
+                    currentSpan = document.createElement("span");
+                    currentSpan.className = segment.color;
+                    container.appendChild(currentSpan);
+                }
+                if (charIndex < segment.text.length) {
+                    currentSpan.textContent += segment.text.charAt(charIndex);
+                    charIndex++;
+                    setTimeout(typeEffect, 18); // Yazma hızı (ms)
+                } else {
+                    segmentIndex++;
+                    charIndex = 0;
+                    currentSpan = null;
+                    setTimeout(typeEffect, 18);
+                }
+            } else {
+                // Yazı bittiğinde yanıp sönen imleç ekle
+                const cursor = document.createElement("span");
+                cursor.className = "cursor-blink";
+                container.appendChild(cursor);
+            }
+        }
+
+        window.addEventListener("DOMContentLoaded", typeEffect);
+    </script>
 
 </body>
 </html>
-```[cite: 1, 2]
