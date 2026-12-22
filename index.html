@@ -35,6 +35,25 @@
             0%, 100% { opacity: 1; }
             50% { opacity: 0; }
         }
+        .photo-strip {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+            gap: 8px;
+            margin-top: 12px;
+        }
+        .photo-strip img {
+            width: 100%;
+            height: 92px;
+            object-fit: cover;
+            border-radius: 10px;
+            border: 1px solid rgba(217, 119, 6, 0.25);
+            cursor: pointer;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+        .photo-strip img:hover {
+            transform: scale(1.03);
+            box-shadow: 0 8px 18px rgba(120, 53, 15, 0.14);
+        }
     </style>
 </head>
 <body class="bg-[#F7F5F0] text-slate-800 min-h-screen flex flex-col justify-between selection:bg-amber-600 selection:text-white">
@@ -55,7 +74,7 @@
 
     <main class="max-w-6xl mx-auto px-6 py-12 w-full flex-grow flex items-center">
 
-        <!-- 1. HAKKIMDA (Görseldeki yapı korunarak) -->
+        <!-- 1. HAKKIMDA (Korundu) -->
         <div id="view-hakkimda" class="tab-view grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch w-full page-enter">
             <section class="lg:col-span-5 bg-white/80 border border-amber-200/80 p-7 rounded-2xl shadow-sm flex flex-col justify-between space-y-6">
                 <div class="space-y-4">
@@ -116,20 +135,32 @@
                     <span class="text-xs text-amber-800 font-medium">07.2025-08.2025 / 08.2026-09.2026</span>
                     <h2 class="text-base font-semibold text-amber-950 mt-1">Sosyal Hizmet Stajyeri • İyilikhane Çocuk Derneği</h2>
                     <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">Ev ziyaretleri gerçekleştirerek ailelerle birebir görüşmeler yürüttüm, sosyal inceleme raporları hazırladım ve kurum içi dijital veri yönetim sisteminde süreç takibi yaptım.</p>
+                    <div class="photo-strip">
+                        <img src="img/3dedc8aa-b7f9-4dc0-ba27-31de38ece824-1_all_13340.jpg" alt="İyilikhane Çocuk Derneği staj saha ziyareti" onclick="openLightbox(this.src, this.alt)">
+                        <img src="img/1000056601.jpg" alt="İyilikhane Çocuk Derneği staj ekibi" onclick="openLightbox(this.src, this.alt)">
+                    </div>
                 </div>
+
                 <div class="card-enter bg-white/85 border border-amber-200/80 p-5 rounded-2xl shadow-sm" style="animation-delay:0.12s">
                     <span class="text-xs text-amber-800 font-medium">04.2026-05.2026</span>
                     <h2 class="text-base font-semibold text-amber-950 mt-1">Saha Araştırmacısı / Anketör • TGSS</h2>
                     <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">İstanbul ve Kocaeli'de belirlenen hedef kitleyle yüz yüze anket çalışmaları yürüterek doğru ve güvenilir veri toplama süreçlerinde aktif rol aldım.</p>
+                    <div class="photo-strip">
+                        <img src="img/1000056590.jpg" alt="TGSS saha araştırması kartı ve zarfı" onclick="openLightbox(this.src, this.alt)">
+                        <img src="img/1000056591.jpg" alt="TGSS saha araştırması rehberi" onclick="openLightbox(this.src, this.alt)">
+                    </div>
                 </div>
+
                 <div class="card-enter bg-white/85 border border-amber-200/80 p-5 rounded-2xl shadow-sm" style="animation-delay:0.19s">
                     <span class="text-xs text-amber-800 font-medium">03.2026</span>
                     <h2 class="text-base font-semibold text-amber-950 mt-1">Sosyal Hizmet Stajyeri • Yetim Vakfı</h2>
                     <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">Sahada ailelerle etkili iletişim kurularak birebir görüşmelere destek verdim ve süreç boyunca tercümanlık hizmeti yürüttüm.</p>
+                    <div class="photo-strip">
+                        <img src="img/1000056611.jpg" alt="Yetim Vakfı staj binası" onclick="openLightbox(this.src, this.alt)">
+                    </div>
                 </div>
             </div>
         </section>
-
         <!-- 3. GÖNÜLLÜLÜK -->
         <section id="view-gonulluluk" class="tab-view hidden max-w-4xl mx-auto w-full page-enter">
             <h1 class="text-2xl font-bold text-slate-900 mb-6 flex items-center gap-2.5">
@@ -139,21 +170,51 @@
                 <div class="card-enter bg-white/85 border border-amber-200/80 p-5 rounded-2xl shadow-sm" style="animation-delay:0.05s">
                     <span class="text-xs text-amber-800 font-medium">2024 - Devam ediyor</span>
                     <h2 class="text-base font-semibold text-amber-950 mt-1">İHH</h2>
+                    <p class="text-xs text-slate-600 mt-1">2024-2025 Eyüpsultan Lise Birimi</p>
+                    <div class="photo-strip">
+                        <img src="img/1000056593.jpg" alt="İHH Kardeşlik İftarı görevli kartı" onclick="openLightbox(this.src, this.alt)">
+                        <img src="img/1000056595.jpg" alt="İHH Kardeşlik İftarı salonu" onclick="openLightbox(this.src, this.alt)">
+                        <img src="img/1000056598.jpg" alt="İHH gönüllü atölye çalışması" onclick="openLightbox(this.src, this.alt)">
+                        <img src="img/1000056599.jpg" alt="İHH gönüllü yeleği" onclick="openLightbox(this.src, this.alt)">
+                        <img src="img/1000056602.jpg" alt="İHH çocuk etkinliği balonları" onclick="openLightbox(this.src, this.alt)">
+                        <img src="img/1000056603.jpg" alt="Genç İHH İstanbul gönüllüleri" onclick="openLightbox(this.src, this.alt)">
+                    </div>
                 </div>
+
                 <div class="card-enter bg-white/85 border border-amber-200/80 p-5 rounded-2xl shadow-sm" style="animation-delay:0.1s">
                     <span class="text-xs text-amber-800 font-medium">2025 - Devam ediyor</span>
                     <h2 class="text-base font-semibold text-amber-950 mt-1">İyilikhane Çocuk Derneği</h2>
                     <p class="text-xs text-slate-600 mt-1">Genel Gönüllü &amp; Kardeşlik Bağı Projesi 7. Dönem Gönüllüsü</p>
+                    <div class="photo-strip">
+                        <img src="img/1000056596.jpg" alt="Kardeşlik Bağı el işi çalışması" onclick="openLightbox(this.src, this.alt)">
+                        <img src="img/1000056597.jpg" alt="Kardeşlik Bağı buz pateni etkinliği" onclick="openLightbox(this.src, this.alt)">
+                    </div>
                 </div>
+
                 <div class="card-enter bg-white/85 border border-amber-200/80 p-5 rounded-2xl shadow-sm" style="animation-delay:0.15s">
                     <span class="text-xs text-amber-800 font-medium">2026 - Devam ediyor</span>
                     <h2 class="text-base font-semibold text-amber-950 mt-1">Yetim Vakfı</h2>
                     <p class="text-xs text-slate-600 mt-1">Genel Gönüllü &amp; 2026 Yaz Molası Gönüllüsü</p>
+                    <div class="photo-strip">
+                        <img src="img/1000056589.jpg" alt="2026 Yaz Molası gönüllü etkinliği" onclick="openLightbox(this.src, this.alt)">
+                    </div>
                 </div>
+
                 <div class="card-enter bg-white/85 border border-amber-200/80 p-5 rounded-2xl shadow-sm" style="animation-delay:0.2s">
                     <span class="text-xs text-amber-800 font-medium">222. Dönem</span>
                     <h2 class="text-base font-semibold text-amber-950 mt-1">Damla Gönüllülük Hareketi</h2>
                     <p class="text-xs text-slate-600 mt-1">Uşak Gönüllüsü</p>
+                    <div class="photo-strip">
+                        <img src="img/IMG-20260701-WA0082 - Kayseri Damla.jpg" alt="Damla okul bahçesi boyama" onclick="openLightbox(this.src, this.alt)">
+                        <img src="img/IMG_0985.JPG" alt="Damla saha gönüllüleri" onclick="openLightbox(this.src, this.alt)">
+                        <img src="img/1000056588.jpg" alt="Damla çocuklarla etkinlik" onclick="openLightbox(this.src, this.alt)">
+                    </div>
+                </div>
+
+                <div class="card-enter bg-white/85 border border-amber-200/80 p-5 rounded-2xl shadow-sm sm:col-span-2" style="animation-delay:0.25s">
+                    <span class="text-xs text-amber-800 font-medium">2026 - Devam ediyor</span>
+                    <h2 class="text-base font-semibold text-amber-950 mt-1">İZÜ İyiliğin Geleceği Kulübü</h2>
+                    <p class="text-xs text-slate-600 mt-1">Yönetim</p>
                 </div>
             </div>
         </section>
@@ -185,7 +246,35 @@
 
     </main>
 
+    <!-- Fotoğraf Büyütme Penceresi -->
+    <div id="lightbox" class="fixed inset-0 bg-slate-950/80 hidden z-50 items-center justify-center p-4" onclick="closeLightbox()">
+        <div class="max-w-3xl w-full bg-[#FBF9F5] rounded-2xl p-3 shadow-2xl" onclick="event.stopPropagation()">
+            <div class="flex justify-end mb-2">
+                <button type="button" onclick="closeLightbox()" class="px-3 py-1 rounded-lg bg-amber-900 text-white text-xs font-medium cursor-pointer">Kapat</button>
+            </div>
+            <img id="lightbox-img" src="" alt="" class="w-full max-h-[78vh] object-contain rounded-xl">
+            <p id="lightbox-caption" class="text-xs text-slate-600 mt-2 text-center"></p>
+        </div>
+    </div>
+
     <script>
+        function openLightbox(src, alt) {
+            const box = document.getElementById('lightbox');
+            const img = document.getElementById('lightbox-img');
+            const cap = document.getElementById('lightbox-caption');
+            img.src = src;
+            img.alt = alt || '';
+            cap.textContent = alt || '';
+            box.classList.remove('hidden');
+            box.classList.add('flex');
+        }
+
+        function closeLightbox() {
+            const box = document.getElementById('lightbox');
+            box.classList.add('hidden');
+            box.classList.remove('flex');
+        }
+
         function showTab(tabName) {
             document.querySelectorAll('.tab-view').forEach(view => {
                 view.classList.add('hidden');
